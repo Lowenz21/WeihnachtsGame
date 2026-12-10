@@ -1,0 +1,246 @@
+:root {
+    --red: #c8102e;
+    --red-dark: #8f0b21;
+    --green: #165b3a;
+    --cream: #fff6e5;
+    --gold: #f4c542;
+    --ink: #1b2a24;
+    --font-title: "Mountains of Christmas", "Georgia", serif;
+    --font-text: "Nunito", system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background: #0d1f17;
+    font-family: var(--font-text);
+    color: var(--cream);
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 500px;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--green);
+}
+
+#bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(8, 24, 18, 0.35), rgba(8, 24, 18, 0.1) 50%, rgba(8, 24, 18, 0.45));
+}
+
+#snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #fff 90%, transparent),
+        radial-gradient(2px 2px at 90px 120px, #fff 90%, transparent),
+        radial-gradient(3px 3px at 160px 60px, #fff 90%, transparent),
+        radial-gradient(2px 2px at 60px 200px, #fff 90%, transparent),
+        radial-gradient(2px 2px at 200px 170px, #fff 90%, transparent);
+    background-size: 220px 240px;
+    animation: snowfall 9s linear infinite;
+    opacity: 0.85;
+}
+
+@keyframes snowfall {
+    to { background-position: 40px 240px; }
+}
+
+#hud {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+}
+
+.hud-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 6px 14px;
+    border: 3px solid var(--cream);
+    border-radius: 14px;
+    background: var(--red);
+    color: var(--cream);
+    font: 800 1.4rem var(--font-text);
+    box-shadow: 0 3px 0 var(--red-dark);
+}
+
+#musicBtn {
+    width: 52px;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+}
+
+#musicBtn.off {
+    background: #5b4a4a;
+    box-shadow: 0 3px 0 #3a2e2e;
+    text-decoration: line-through;
+}
+
+.hud-icon,
+.life {
+    display: inline-block;
+    width: 28px;
+    height: 36px;
+    background: url("img/cola.jpeg") center / contain no-repeat;
+}
+
+.life.lost {
+    background-image: url("img/cola-crushed.jpeg");
+}
+
+#lives {
+    gap: 4px;
+    padding: 6px 10px;
+}
+
+#player {
+    position: absolute;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: calc(50% - 45px);
+    width: 90px;
+    height: 90px;
+    background: url("img/santa.jpeg") center / contain no-repeat;
+    z-index: 3;
+}
+
+#player.frozen {
+    filter: hue-rotate(160deg) brightness(1.2) saturate(0.7);
+}
+
+.item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: center / contain no-repeat;
+    animation: wobble 2.4s ease-in-out infinite;
+}
+
+.item.cola { background-image: url("img/cola.jpeg"); }
+.item.freeze { background-image: url("img/freeze-can.jpeg"); }
+.item.evil { background-image: url("img/evil.jpeg"); }
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 24px;
+    text-align: center;
+    background: rgba(10, 36, 26, 0.88);
+}
+
+.screen.hidden {
+    display: none;
+}
+
+h1 {
+    margin: 0;
+    font: 700 3rem/1.05 var(--font-title);
+    color: var(--cream);
+    text-shadow: 0 3px 0 var(--red);
+}
+
+.screen p {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.4;
+}
+
+.rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    font-size: 1.05rem;
+}
+
+.rules li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rule-icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    background: center / contain no-repeat;
+}
+
+.rule-icon.cola { background-image: url("img/cola.jpeg"); }
+.rule-icon.freeze { background-image: url("img/freeze-can.jpeg"); }
+.rule-icon.evil { background-image: url("../media/img/Evil.jpeg"); }
+
+.btn {
+    min-width: 220px;
+    min-height: 60px;
+    padding: 12px 28px;
+    border: 3px solid var(--cream);
+    border-radius: 18px;
+    background: var(--red);
+    color: var(--cream);
+    font: 800 1.3rem var(--font-text);
+    box-shadow: 0 5px 0 var(--red-dark);
+    cursor: pointer;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--red-dark);
+}
+
+#finalScore {
+    font: 700 5rem/1 var(--font-title);
+    color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #snow, .item { animation: none; }
+}
